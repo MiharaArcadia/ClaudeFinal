@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <!-- Ohne Schrägstrich am Ende (/trueorfake) würden die relativen Pfade ins Leere zeigen. -->
+  <script>if(location.protocol!=='file:'&&!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080811">
   <meta name="description" content="TRUE or FAKE? – Das interaktive Faktencheck-Quiz der Projektwoche.">
