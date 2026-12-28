@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="TRUE or FAKE? – Das interaktive Faktencheck-Quiz der Projektwoche.">
+  <title>TRUE or FAKE? | FakeNEWS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Spiel springen</a>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="FakeNEWS Startseite"><span class="brand-mark">F<span>/</span>N</span><span>Fake<span class="brand-news">NEWS</span></span></a>
+    <div class="top-actions">
+      <a class="icon-link editor-link" href="editor.html" title="Story-Editor öffnen">Story-Editor <span aria-hidden="true">↗</span></a>
+      <button class="icon-btn" id="fullscreen" type="button" title="Vollbild" aria-label="Vollbild umschalten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section id="landing" class="screen landing">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> FAKTENCHECK-QUIZ</p>
+        <h1 class="display"><span class="true-word">TRUE</span><span class="or-word">or</span><span class="fake-word">FAKE<span class="question-mark">?</span></span></h1>
+        <p class="lead">Glaub nicht alles, was du siehst.</p>
+        <p class="hero-desc">Acht Meldungen. Du entscheidest, welche wahr sind – und welche dich täuschen. Nach jeder Antwort erfährst du, was wirklich dahintersteckt.</p>
+        <div class="start-row"><button class="primary-btn start-btn" id="start" type="button">Spiel starten <span aria-hidden="true">→</span></button><span class="tiny">Keine Anmeldung.<br>In deinem Tempo.</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="news-tile main-tile"><img src="assets/images/nils-olav.jpg" alt=""><div class="tile-overlay"><span>FOTO</span><strong>Zu skurril, um wahr zu sein?</strong></div></div>
+        <div class="news-tile second-tile"><img src="assets/images/venice.jpg" alt=""><div class="tile-overlay"><span>STORY</span><strong>Was steckt dahinter?</strong></div></div>
+        <div class="hero-stamp"><span>8</span> FRAGEN<br>PRO RUNDE</div>
+      </div>
+      <div class="intro-stats"><div><strong id="pool-count">40</strong><span>Geschichten</span></div><div><strong>8</strong><span>pro Runde</span></div><div><strong>2–4</strong><span>wahre Meldungen</span></div><div><strong id="highscore">0/8</strong><span>Dein Rekord</span></div></div>
+      <p class="educational-note">Alle Meldungen sind Teil eines Lernspiels. Fotos können Kontextbilder sein; die Auflösung enthält den Faktencheck.</p>
+    </section>
+
+    <section id="game" class="screen game" hidden>
+      <div class="game-toolbar">
+        <button id="exit" class="text-btn" type="button"><span aria-hidden="true">←</span> Beenden</button>
+        <div class="round-stat"><span>FRAGE</span> <strong id="progress-label">01 / 08</strong></div>
+        <div class="round-stat score"><span>PUNKTE</span> <strong id="score-label">0</strong><span> / 8</span></div>
+      </div>
+      <div id="progress" class="progress" role="progressbar" aria-label="Spielfortschritt" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"></div>
+      <article id="question-card" class="question-card">
+        <div class="question-copy">
+          <div class="question-meta"><span id="category">ALLTAG</span><span class="meta-sep"></span><span id="year">2023</span><span class="media-badge" id="medium-type">TEXT</span></div>
+          <h1 id="question-title" class="question-title" tabindex="-1"></h1>
+          <p id="question-context" class="question-context"></p>
+          <div id="question-hint" class="question-hint"><span class="tag-light"></span> Entscheide, ob die Behauptung stimmt.</div>
+        </div>
+        <figure id="media-panel" class="media-panel" hidden>
+          <div id="media-frame" class="media-frame"></div>
+          <figcaption id="media-label" class="media-label"></figcaption>
+        </figure>
+      </article>
+      <div class="answer-grid" id="answer-buttons">
+        <button class="answer-btn answer-true" type="button" id="true-btn"><span class="answer-symbol">✓</span><span><strong>TRUE</strong><small>Das ist wahr.</small></span><kbd>1</kbd></button>
+        <button class="answer-btn answer-fake" type="button" id="fake-btn"><span class="answer-symbol">×</span><span><strong>FAKE</strong><small>Das stimmt nicht.</small></span><kbd>2</kbd></button>
+      </div>
+      <section id="feedback" class="feedback" hidden aria-live="polite" tabindex="-1">
+        <div class="feedback-top"><div><p id="feedback-kicker" class="feedback-kicker"></p><h2 id="feedback-verdict"></h2></div><span class="verdict-stamp" id="verdict-stamp"></span></div>
+        <p id="explanation" class="explanation"></p>
+        <a id="source" class="source-link" target="_blank" rel="noopener noreferrer" href="#">Faktencheck öffnen ↗</a>
+        <div id="credit" class="media-credit" hidden></div>
+        <button type="button" class="primary-btn next-btn" id="next">Nächste Frage <span aria-hidden="true">→</span></button>
+      </section>
+    </section>
+
+    <section id="result" class="screen result" hidden>
+      <p class="eyebrow"><span class="live-dot"></span> ABGESCHLOSSEN</p>
+      <div class="result-top"><div><h1 class="result-title">Dein Faktencheck.</h1><p id="result-message" class="result-message"></p></div><div class="score-orb"><span id="final-score">0</span><small>VON 8 PUNKTEN</small></div></div>
+      <div class="result-actions"><button class="primary-btn" type="button" id="restart">Neue Runde <span aria-hidden="true">→</span></button><button class="secondary-btn" type="button" id="home">Startseite</button></div>
+      <h2 class="review-title">Deine Antworten</h2>
+      <div id="review" class="review"></div>
+    </section>
+    <div id="error" class="error-box" role="alert" hidden></div>
+  </main>
+  <footer class="footer"><span>FakeNEWS · Projektwoche</span><a href="credits.html" class="icon-link">Mediennachweise</a><span>Prüfen statt teilen.</span></footer>
+  <script src="js/stories.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

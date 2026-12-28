@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10131c"><title>Story-Editor | TRUE or FAKE?</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+  <a class="skip-link" href="#editor-main">Zum Editor springen</a>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">F<span>/</span>N</span><span>Fake<span class="brand-news">NEWS</span></span></a><a class="icon-link" href="index.html">← Zum Quiz</a></header>
+  <main class="editor-shell" id="editor-main">
+    <h1 class="editor-title">Story-Editor</h1>
+    <p class="editor-intro">Wähle eine Geschichte aus, ändere Text, Wahrheitswert, Quelle oder Medium und speichere sie. Änderungen gelten zunächst nur für diesen Browser. Um sie mit dem Team zu teilen oder zu veröffentlichen, exportiere den Fragenpool.</p>
+    <div class="editor-actions">
+      <button type="button" class="primary-btn" id="new-story">+ Neue Story</button>
+      <button type="button" class="secondary-btn" id="export-js">stories.js exportieren</button>
+      <button type="button" class="secondary-btn" id="export-json">JSON exportieren</button>
+      <button type="button" class="secondary-btn" id="import-json">JSON importieren</button>
+      <button type="button" class="secondary-btn" id="reset-pool">Standardpool wiederherstellen</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+    <p id="pool-status" class="editor-status" role="status"></p>
+    <div id="editor-message" class="message" role="status" hidden></div>
+    <div class="editor-grid">
+      <aside class="story-sidebar">
+        <label class="editor-label" for="search-story">Geschichten durchsuchen</label>
+        <input type="search" id="search-story" placeholder="Titel, Jahr, Kategorie …">
+        <p id="search-count" class="editor-status" style="margin-top:10px"></p>
+        <div id="story-list" class="story-list"></div>
+      </aside>
+      <form class="editor-form" id="editor-form">
+        <h2 id="edit-heading">Geschichte bearbeiten</h2>
+        <div class="editor-row"><div class="editor-field"><label class="editor-label" for="story-id">Eindeutige ID (nicht ändern, wenn möglich)</label><input id="story-id" required pattern="[A-Za-z0-9_\-]+"></div><div class="editor-field"><label class="editor-label" for="truth">Auflösung</label><select id="truth"><option value="false">FAKE – falsch</option><option value="true">TRUE – wahr</option></select></div></div>
+        <div class="editor-field"><label class="editor-label" for="title">Behauptung / Frage</label><textarea id="title" required></textarea></div>
+        <div class="editor-row"><div class="editor-field"><label class="editor-label" for="category">Kategorie</label><input id="category" required></div><div class="editor-field"><label class="editor-label" for="year">Jahr</label><input id="year" type="number" min="1800" max="2100" required></div></div>
+        <div class="editor-field"><label class="editor-label" for="context">Kontext vor der Antwort (neutral)</label><textarea id="context" required></textarea></div>
+        <div class="editor-field"><label class="editor-label" for="explanation">Erklärung nach der Antwort</label><textarea id="explanation" required></textarea></div>
+        <div class="editor-row"><div class="editor-field"><label class="editor-label" for="source-name">Quellenname</label><input id="source-name" required></div><div class="editor-field"><label class="editor-label" for="source-url">Quellenlink (HTTPS)</label><input id="source-url" type="url" required></div></div>
+        <h3>Foto oder Video (optional)</h3>
+        <div class="editor-field"><label class="editor-label" for="media-type">Medientyp</label><select id="media-type"><option value="none">Nur Text</option><option value="image">Foto / Bild</option><option value="video">Video (MP4 oder WebM)</option></select></div>
+        <div id="media-fields" hidden>
+          <div class="editor-field"><label class="editor-label" for="media-src">Dateipfad oder direkte URL</label><input id="media-src" placeholder="assets/images/beispiel.jpg"></div>
+          <div class="editor-field"><label class="editor-label" for="media-alt">Bild- oder Videobeschreibung</label><input id="media-alt"></div>
+          <div class="editor-row"><div class="editor-field"><label class="editor-label" for="media-label">Kennzeichnung (z. B. Kontextfoto)</label><input id="media-label"></div><div class="editor-field" id="poster-field"><label class="editor-label" for="media-poster">Vorschaubild für Video (optional)</label><input id="media-poster" placeholder="assets/images/vorschau.jpg"></div></div>
+          <div class="editor-field"><label class="editor-label" for="media-credit">Urheberangabe / Lizenz / Änderungen</label><textarea id="media-credit"></textarea></div>
+          <div class="editor-row"><div class="editor-field"><label class="editor-label" for="media-license">Lizenzlink (optional)</label><input id="media-license" type="url"></div><div class="editor-field"><label class="editor-label" for="media-original">Originalquelle des Mediums (optional)</label><input id="media-original" type="url"></div></div>
+          <p class="editor-status">Lokale Dateien in den passenden assets-Ordner kopieren. Für echte Originalaufnahmen nur freigegebene Medien verwenden; Kontextfotos immer kennzeichnen.</p>
+        </div>
+        <div class="editor-footer"><button class="primary-btn" type="submit">Änderung speichern</button><button type="button" id="delete-story" class="secondary-btn danger-btn">Story löschen</button></div>
+      </form>
+    </div>
+  </main>
+  <footer class="footer"><span>FakeNEWS · Projektwoche</span><span>Editor · Änderungen lokal</span></footer>
+  <script src="js/stories.js"></script><script src="js/core.js"></script><script src="js/editor.js"></script>
+</body>
+</html>
